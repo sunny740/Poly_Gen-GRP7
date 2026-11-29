@@ -36,3 +36,16 @@ filled = np.zeros((size, size), dtype=bool)
 img[xy[:, 1], xy[:, 0]] = colors[nearest]
 filled[xy[:, 1], xy[:, 0]] = True
 return img, filled
+def pad_texture(img, filled, iterations=6):
+img, filled = img.copy(), filled.copy()
+for _ in range(iterations):
+new_img, new_filled = img.copy(), filled.copy()
+for dy, dx in [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), 
+(1, -1), (1, 1)]:
+src_img = np.roll(img, (dy, dx), axis=(0, 1))
+src_fill = np.roll(filled, (dy, dx), axis=(0, 1))
+take = (~new_filled) & src_fill
+new_img[take] = src_img[take]
+new_filled |= take
+img, filled = new_img, new_filled
+return img
