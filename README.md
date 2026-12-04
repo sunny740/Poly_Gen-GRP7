@@ -3,7 +3,7 @@ Repo for the Infotact Solutions Project. The Project is Poly_Gen
 Author: Sunny Sejwar
 
  
-## Project at a Glance 
+## Project at a Glance.
 Text prompt
 ||
 
