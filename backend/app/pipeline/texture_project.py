@@ -32,3 +32,16 @@ near, far = t[hit].min(), t[hit].max()
 depth[hit] = 0.15 + 0.85 * (1.0 - (t[hit] - near) / max(far - near, 
 1e-6))
 return Image.fromarray((depth * 255).astype(np.uint8)).convert('RGB'), t
+
+def project(points, cam):
+f = cam['center'] - cam['eye']
+f = f / np.linalg.norm(f)
+r = np.cross(f, cam['up'])
+r = r / np.linalg.norm(r)
+u = np.cross(r, f)
+rel = points - cam['eye']
+x, y, z = rel @ r, rel @ u, rel @ f
+t = np.tan(np.deg2rad(cam['fov']) / 2)
+px = (x / z / t + 1) / 2          
+py = 1 - (y / z / t + 1) / 2      
+return px, py, z
