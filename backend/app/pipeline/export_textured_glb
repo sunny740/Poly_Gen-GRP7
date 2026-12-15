@@ -1,0 +1,8 @@
+import numpy as np
+from PIL import Image
+def normal_from_albedo(img, strength=2.0):
+g = np.asarray(img.convert('L'), dtype=np.float32) / 255.0
+dy, dx = np.gradient(g)
+n = np.dstack([-dx * strength, -dy * strength, np.ones_like(g)])
+n /= np.linalg.norm(n, axis=2, keepdims=True)
+return Image.fromarray(((n * 0.5 + 0.5) * 255).astype(np.uint8))
